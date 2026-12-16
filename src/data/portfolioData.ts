@@ -1,0 +1,297 @@
+export interface SkillItem {
+  name: string;
+  detail?: string;
+  category: 'programming' | 'web-db' | 'tools' | 'areas';
+}
+
+export interface SkillCategory {
+  id: 'programming' | 'web-db' | 'tools' | 'areas';
+  title: string;
+  subtitle: string;
+  items: {
+    name: string;
+    detail?: string;
+  }[];
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  subtitle?: string;
+  classification: string;
+  isConcept: boolean;
+  summary: string;
+  highlights: string[];
+  technologies: string[];
+  imageUrl: string;
+  imageAlt: string;
+  liveDemoUrl?: string;
+  githubUrl?: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuerOrProgram: string;
+  category: string;
+  yearOrEdition?: string;
+}
+
+export interface ResearchPublication {
+  title: string;
+  journal: string;
+  year: string;
+  author: string;
+  note: string;
+}
+
+export interface AchievementItem {
+  id: string;
+  title: string;
+  context: string;
+  detail: string;
+}
+
+export const PROFILE = {
+  name: 'Mythili Kumar',
+  heroHeading: "HELLO, I'M MYTHILI KUMAR",
+  role: 'Computer Science & Engineering Student | Aspiring Software Developer',
+  introduction:
+    "I'm a Computer Science and Engineering student passionate about software development, web technologies, data visualization and AI-powered solutions. I enjoy transforming ideas into practical digital applications.",
+  photoUrl: '/assets/aistudio/MR_cff03e90.jpeg',
+  photoAlt: 'Portrait photograph of Mythili Kumar in black formal attire',
+  email: 'mythilikumar273@gmail.com',
+  education: {
+    degree: 'B.E. Computer Science and Engineering',
+    institution: 'V.S.B. College of Engineering Technical Campus',
+    period: '2024–2028',
+    cgpa: '8.89',
+    cgpaNote: 'up to 4th semester',
+  },
+  heroFloatingTags: [
+    'Computer Science Student',
+    'Web Developer',
+    'Python & Java',
+    'Project Builder',
+    'Data Visualization',
+  ],
+  socials: [
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com',
+    },
+    {
+      id: 'github',
+      label: 'GitHub',
+      href: 'https://github.com/Mythili273',
+    },
+    {
+      id: 'leetcode',
+      label: 'LeetCode',
+      href: 'https://leetcode.com',
+    },
+  ],
+} as const;
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: 'programming',
+    title: 'Programming',
+    subtitle: 'Core languages & problem solving',
+    items: [
+      {name: 'Python', detail: 'Basics'},
+      {name: 'Java', detail: 'Basics'},
+      {name: 'JavaScript'},
+    ],
+  },
+  {
+    id: 'web-db',
+    title: 'Web & Database',
+    subtitle: 'Frontend structure & relational data',
+    items: [
+      {name: 'HTML'},
+      {name: 'CSS'},
+      {name: 'SQL'},
+      {name: 'MySQL'},
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Tools & Platforms',
+    subtitle: 'Analytics & version control',
+    items: [
+      {name: 'Power BI'},
+      {name: 'Git'},
+      {name: 'GitHub'},
+    ],
+  },
+  {
+    id: 'areas',
+    title: 'Focus Areas',
+    subtitle: 'Core engineering interests',
+    items: [
+      {name: 'Web Development'},
+      {name: 'Data Visualization'},
+    ],
+  },
+];
+
+export const ALL_SKILLS: SkillItem[] = SKILL_CATEGORIES.flatMap((cat) =>
+  cat.items.map((item) => ({
+    name: item.name,
+    detail: item.detail,
+    category: cat.id,
+  })),
+);
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'medisetu',
+    title: 'MediSetu – AI Health Triage',
+    classification: 'Deployed Web Application',
+    isConcept: false,
+    summary:
+      'An offline-first AI Health Triage Web Application featuring Patient and ASHA Worker modes, symptom assessment, optional vital-sign entry, a rule-engine triage flow, and English, Hindi, and Tamil support.',
+    highlights: [
+      'Offline-first AI Health Triage Web Application',
+      'Patient and ASHA Worker modes',
+      'Symptom assessment and optional vital-sign entry',
+      'Rule-engine triage flow',
+      'English, Hindi, and Tamil interface support',
+    ],
+    technologies: [
+      'Offline-First Web App',
+      'Rule-Engine Triage',
+      'Patient & ASHA Modes',
+      'English · Hindi · Tamil',
+    ],
+    imageUrl: '/src/assets/images/project_medisetu_triage_1797428326735.jpg',
+    imageAlt: 'MediSetu AI Health Triage dark-mode healthcare interface preview',
+    liveDemoUrl: 'https://darling-babka-6681ac.netlify.app',
+  },
+  {
+    id: 'shadow-vision',
+    title: 'Shadow Vision',
+    subtitle: 'Lunar Permanently Shadowed Region Image Enhancement',
+    classification: 'Proposed Concept · SIH 2026',
+    isConcept: true,
+    summary:
+      'A proposed SIH 2026 concept focused on AI-assisted lunar crater image enhancement in permanently shadowed regions with terrain detail preservation, sensor calibration, physics-based validation, and hazard mapping.',
+    highlights: [
+      'Proposed SIH 2026 concept — not a deployed product',
+      'AI-assisted lunar crater image enhancement',
+      'Terrain detail preservation in permanently shadowed regions',
+      'Sensor calibration and physics-based validation concept',
+      'Crater hazard mapping concept',
+    ],
+    technologies: [
+      'SIH 2026 Concept',
+      'AI Image Enhancement',
+      'Sensor Calibration',
+      'Physics-Based Validation',
+      'Hazard Mapping Concept',
+    ],
+    imageUrl: '/src/assets/images/project_shadow_vision_1797428330220.jpg',
+    imageAlt: 'Shadow Vision lunar permanently shadowed crater topographic visualization',
+  },
+  {
+    id: 'chatbot',
+    title: 'Chatbot',
+    classification: 'Software Project',
+    isConcept: false,
+    summary:
+      'A conversational chatbot application developed using Python, Java, Dialogflow, Flask, HTML, and CSS.',
+    highlights: [
+      'Conversational flows powered by Dialogflow',
+      'Backend integration with Python and Flask',
+      'Java component support',
+      'Frontend interface built with HTML and CSS',
+    ],
+    technologies: ['Python', 'Java', 'Dialogflow', 'Flask', 'HTML', 'CSS'],
+    imageUrl: '/src/assets/images/project_chatbot_interface_1797428328140.jpg',
+    imageAlt: 'Conversational chatbot system architecture visualization',
+  },
+  {
+    id: 'chemical-fleet-manager',
+    title: 'Chemical Fleet Manager',
+    classification: 'GitHub Repository',
+    isConcept: false,
+    summary:
+      'A chemical fleet manager software project hosted on GitHub under Mythili273.',
+    highlights: [
+      'Project: Chemical Fleet Manager',
+      'Hosted on GitHub (Mythili273/chemical-fleet-manager)',
+    ],
+    technologies: ['GitHub Repository', 'Mythili273/chemical-fleet-manager'],
+    imageUrl: '/src/assets/images/chemical_fleet_lorry_1797428735130.jpg',
+    imageAlt: 'Stainless steel chemical tanker lorry and commercial fleet trucks at a logistics hub',
+    githubUrl: 'https://github.com/Mythili273/chemical-fleet-manager',
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'case-consilium',
+    title: 'Case Consilium – 2026',
+    issuerOrProgram: 'Case Consilium',
+    category: 'Case Competition',
+    yearOrEdition: '2026',
+  },
+  {
+    id: 'tvs-analytics',
+    title: 'Analytics Challenge',
+    issuerOrProgram: 'TVS Credit E.P.I.C 8.0',
+    category: 'Analytics Challenge',
+    yearOrEdition: 'Edition 8.0',
+  },
+  {
+    id: 'tvs-it',
+    title: 'IT Challenge',
+    issuerOrProgram: 'TVS Credit E.P.I.C 8.0',
+    category: 'IT Challenge',
+    yearOrEdition: 'Edition 8.0',
+  },
+  {
+    id: 'forage-sa',
+    title: 'Solutions Architecture Job Simulation',
+    issuerOrProgram: 'Forage',
+    category: 'Job Simulation',
+  },
+];
+
+export const RESEARCH_PUBLICATION: ResearchPublication = {
+  title:
+    'Humanity Lifeline: A Resilient Communication and Sensor Network Framework for Disaster Response',
+  journal: 'International Journal of Drug Delivery Technology (IJDDT)',
+  year: '2026',
+  author: 'Mythili Kumar',
+  note: 'Peer-reviewed research publication focusing on resilient communication and sensor network architecture for disaster response.',
+};
+
+export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    id: 'cgpa',
+    title: 'Academic Standing — 8.89 CGPA',
+    context: 'B.E. Computer Science and Engineering',
+    detail: 'Maintained a CGPA of 8.89 (up to 4th semester) at V.S.B. College of Engineering Technical Campus.',
+  },
+  {
+    id: 'research',
+    title: 'Published Research Paper (IJDDT, 2026)',
+    context: 'International Journal of Drug Delivery Technology',
+    detail: 'Published "Humanity Lifeline: A Resilient Communication and Sensor Network Framework for Disaster Response".',
+  },
+  {
+    id: 'sih-2026',
+    title: 'SIH 2026 Concept — Shadow Vision',
+    context: 'Lunar PSR Image Enhancement',
+    detail: 'Developed the Shadow Vision proposed concept for AI-assisted lunar crater image enhancement and hazard mapping.',
+  },
+  {
+    id: 'challenges',
+    title: 'National Challenges & Simulations',
+    context: 'Industry & Case Competitions',
+    detail: 'Completed Case Consilium – 2026, TVS Credit E.P.I.C 8.0 (Analytics & IT Challenges), and Forage Solutions Architecture Job Simulation.',
+  },
+];

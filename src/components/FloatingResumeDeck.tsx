@@ -20,6 +20,7 @@ import {
   RESEARCH_PUBLICATION,
   SKILL_CATEGORIES,
 } from '@/src/data/portfolioData';
+import {navigateToSection} from '@/src/utils/navigation';
 
 interface DeckCard {
   id: string;
@@ -132,10 +133,7 @@ const RESUME_DECK_CARDS: DeckCard[] = [
 
 export function FloatingResumeDeck() {
   const handleNavigate = (targetId: string) => {
-    const el = document.querySelector(targetId);
-    if (el) {
-      el.scrollIntoView({behavior: 'smooth', block: 'start'});
-    }
+    navigateToSection(targetId);
   };
 
   return (

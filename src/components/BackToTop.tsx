@@ -1,6 +1,7 @@
 import {AnimatePresence, motion} from 'framer-motion';
 import {ArrowUp} from 'lucide-react';
 import {useEffect, useState} from 'react';
+import {navigateToSection} from '@/src/utils/navigation';
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -28,7 +29,7 @@ export function BackToTop() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    navigateToSection('home');
   };
 
   const circumference = 2 * Math.PI * 19;

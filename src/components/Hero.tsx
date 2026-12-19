@@ -13,6 +13,7 @@ import {
 import {useEffect, useRef, useState} from 'react';
 import {TiltCard3D} from '@/src/components/TiltCard3D';
 import {PROFILE} from '@/src/data/portfolioData';
+import {navigateToSection} from '@/src/utils/navigation';
 
 interface HeroProps {
   onDownloadResume: () => void;
@@ -52,37 +53,32 @@ const FLOATING_BADGE_CONFIG = [
   {
     label: 'Computer Science Student',
     icon: GraduationCap,
-    positionClass: 'lg:-top-4 lg:-left-10',
     duration: 5.2,
-    yOffset: -8,
+    yOffset: -4,
   },
   {
     label: 'Web Developer',
     icon: Globe,
-    positionClass: 'lg:top-16 lg:-right-12',
     duration: 6.1,
-    yOffset: -10,
+    yOffset: -5,
   },
   {
     label: 'Python & Java',
     icon: Code2,
-    positionClass: 'lg:top-1/2 lg:-left-14',
     duration: 5.6,
-    yOffset: -9,
+    yOffset: -4,
   },
   {
     label: 'Project Builder',
     icon: Layers,
-    positionClass: 'lg:bottom-20 lg:-right-10',
     duration: 6.5,
-    yOffset: -7,
+    yOffset: -5,
   },
   {
     label: 'Data Visualization',
     icon: BarChart3,
-    positionClass: 'lg:-bottom-4 lg:left-6',
     duration: 5.9,
-    yOffset: -8,
+    yOffset: -4,
   },
 ];
 
@@ -116,7 +112,7 @@ function TypingIntroduction({text}: {text: string}) {
   }, [text]);
 
   return (
-    <p className="mt-6 min-h-[5.5rem] max-w-[65ch] text-base leading-relaxed text-slate-300 sm:text-[17px]">
+    <p className="mt-5 min-h-[4.75rem] max-w-[60ch] text-base leading-relaxed text-slate-300 sm:text-[17px]">
       <span>{text.slice(0, displayedCount)}</span>
       <span
         aria-hidden="true"
@@ -136,19 +132,22 @@ export function Hero({onDownloadResume}: HeroProps) {
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const visualParallaxY = useTransform(scrollYProgress, [0, 1], [0, 48]);
-  const copyParallaxY = useTransform(scrollYProgress, [0, 1], [0, 22]);
+  const visualParallaxY = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const copyParallaxY = useTransform(scrollYProgress, [0, 1], [0, 18]);
 
   return (
     <section
       ref={sectionRef}
-      id="top"
-      className="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24"
+      id="home"
+      className="relative overflow-x-clip pt-8 pb-12 sm:pt-10 sm:pb-14 lg:flex lg:min-h-[calc(100svh-68px)] lg:items-center lg:py-10"
     >
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
           {/* Left column: Heading, Subtitle, Typing Intro, 3 CTAs, Socials */}
-          <motion.div style={{y: copyParallaxY}} className="lg:col-span-6">
+          <motion.div
+            style={{y: copyParallaxY}}
+            className="min-w-0 md:col-span-7 lg:col-span-7"
+          >
             <motion.p
               initial={{opacity: 0, y: 14}}
               animate={{opacity: 1, y: 0}}
@@ -162,7 +161,7 @@ export function Hero({onDownloadResume}: HeroProps) {
               initial={{opacity: 0, y: 20}}
               animate={{opacity: 1, y: 0}}
               transition={{duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1]}}
-              className="mt-3 font-display text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]"
+              className="mt-3 font-display text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl lg:text-5xl xl:text-[3.35rem] lg:leading-[1.08]"
             >
               <span className="gradient-accent-text">{PROFILE.heroHeading}</span>
             </motion.h1>
@@ -171,27 +170,31 @@ export function Hero({onDownloadResume}: HeroProps) {
               initial={{opacity: 0, y: 16}}
               animate={{opacity: 1, y: 0}}
               transition={{duration: 0.5, delay: 0.16, ease: [0.16, 1, 0.3, 1]}}
-              className="mt-4 font-display text-base font-medium text-slate-200 sm:text-lg"
+              className="mt-3.5 font-display text-base font-medium text-slate-200 sm:text-lg"
             >
               {PROFILE.role}
             </motion.p>
 
             <TypingIntroduction text={PROFILE.introduction} />
 
-            {/* Three primary action buttons */}
+            {/* Three action buttons: stacked full-width on mobile, 1+2 balanced grid on tablet, single clean row on desktop */}
             <motion.div
               initial={{opacity: 0, y: 16}}
               animate={{opacity: 1, y: 0}}
               transition={{duration: 0.5, delay: 0.24, ease: [0.16, 1, 0.3, 1]}}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:flex lg:flex-nowrap lg:items-center lg:gap-2.5"
             >
               <a
                 href="#floating-resume"
-                className="group inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white gradient-accent-button whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]"
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigateToSection('floating-resume');
+                }}
+                className="group inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold text-white gradient-accent-button whitespace-nowrap shrink-0 sm:col-span-2 lg:w-auto xl:gap-2 xl:px-4 xl:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]"
               >
                 <span>Explore My Portfolio</span>
                 <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </a>
@@ -199,10 +202,10 @@ export function Hero({onDownloadResume}: HeroProps) {
               <button
                 type="button"
                 onClick={onDownloadResume}
-                className="group inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 bg-[#0c142e]/85 px-5 py-2.5 text-sm font-medium text-slate-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/50 hover:shadow-[0_10px_28px_-10px_rgba(59,130,246,0.45)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                className="group inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-[#0c142e]/85 px-3.5 py-2.5 text-[13px] font-medium text-slate-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/50 hover:shadow-[0_10px_28px_-10px_rgba(59,130,246,0.45)] whitespace-nowrap shrink-0 lg:w-auto xl:gap-2 xl:px-4 xl:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               >
                 <Download
-                  className="h-4 w-4 text-blue-300 transition-transform duration-200 group-hover:translate-y-0.5"
+                  className="h-4 w-4 shrink-0 text-blue-300 transition-transform duration-200 group-hover:translate-y-0.5"
                   aria-hidden="true"
                 />
                 <span>Download My Resume</span>
@@ -210,9 +213,13 @@ export function Hero({onDownloadResume}: HeroProps) {
 
               <a
                 href="#contact"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/12 bg-transparent px-5 py-2.5 text-sm font-medium text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400/50 hover:bg-white/[0.04] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigateToSection('contact');
+                }}
+                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-transparent px-3.5 py-2.5 text-[13px] font-medium text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400/50 hover:bg-white/[0.04] hover:text-white whitespace-nowrap shrink-0 lg:w-auto xl:gap-2 xl:px-4 xl:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
               >
-                <Mail className="h-4 w-4 text-purple-300" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-purple-300" aria-hidden="true" />
                 <span>Contact Me</span>
               </a>
             </motion.div>
@@ -222,7 +229,7 @@ export function Hero({onDownloadResume}: HeroProps) {
               initial={{opacity: 0, y: 14}}
               animate={{opacity: 1, y: 0}}
               transition={{duration: 0.45, delay: 0.32, ease: [0.16, 1, 0.3, 1]}}
-              className="mt-8 flex items-center gap-3"
+              className="mt-7 flex items-center gap-3"
             >
               {PROFILE.socials.map((social) => {
                 const Icon = SOCIAL_ICON_MAP[social.id];
@@ -243,15 +250,15 @@ export function Hero({onDownloadResume}: HeroProps) {
             </motion.div>
           </motion.div>
 
-          {/* Right column: Floating 3D Portrait Frame + 5 surrounding floating glassmorphism cards */}
+          {/* Right column: Centered floating 3D portrait frame + neatly spaced non-overlapping role badges */}
           <motion.div
             style={{y: visualParallaxY}}
-            className="lg:col-span-6 flex flex-col items-center justify-center"
+            className="min-w-0 md:col-span-5 lg:col-span-5 flex flex-col items-center justify-center"
           >
-            <div className="relative flex w-full max-w-[380px] flex-col items-center lg:mx-8">
+            <div className="flex w-full max-w-[300px] sm:max-w-[320px] lg:max-w-[340px] xl:max-w-[360px] flex-col items-center">
               {/* Slow vertical floating 3D portrait container */}
               <motion.div
-                animate={{y: [0, -10, 0]}}
+                animate={{y: [0, -7, 0]}}
                 transition={{
                   repeat: Infinity,
                   duration: 5.5,
@@ -259,16 +266,16 @@ export function Hero({onDownloadResume}: HeroProps) {
                 }}
                 className="w-full"
               >
-                <TiltCard3D maxTilt={8} className="group w-full">
+                <TiltCard3D maxTilt={7} className="group w-full rounded-3xl">
                   {/* Breathing electric blue + purple aura */}
                   <div
                     aria-hidden="true"
-                    className="animate-aura pointer-events-none absolute -inset-5 rounded-3xl bg-gradient-to-tr from-blue-600/35 via-indigo-500/20 to-purple-600/35 blur-2xl"
+                    className="animate-aura pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-blue-600/35 via-indigo-500/20 to-purple-600/35 blur-2xl"
                   />
 
-                  {/* Glowing border */}
-                  <div className="relative rounded-2xl bg-gradient-to-br from-blue-400/65 via-indigo-400/40 to-purple-500/65 p-[2px] shadow-[0_28px_70px_-20px_rgba(59,130,246,0.48)]">
-                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[14px] bg-[#090f24]">
+                  {/* Elegant rounded-rectangle card frame with subtle gradient border */}
+                  <div className="relative rounded-3xl bg-gradient-to-br from-blue-400/70 via-indigo-400/45 to-purple-500/70 p-[2px] shadow-[0_24px_60px_-20px_rgba(59,130,246,0.5)]">
+                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-[#090f24]">
                       {!imageFailed ? (
                         <img
                           src={PROFILE.photoUrl}
@@ -301,50 +308,50 @@ export function Hero({onDownloadResume}: HeroProps) {
 
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050816]/45 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#050816]/45 to-transparent"
                       />
                     </div>
                   </div>
                 </TiltCard3D>
               </motion.div>
+            </div>
 
-              {/* 5 Floating glassmorphism cards surrounding the portrait */}
-              <div className="mt-6 grid w-full grid-cols-2 gap-2.5 sm:grid-cols-3 lg:mt-0">
-                {FLOATING_BADGE_CONFIG.map((item, idx) => {
-                  const Icon = item.icon;
-                  return (
-                    <motion.div
-                      key={item.label}
-                      initial={{opacity: 0, scale: 0.9}}
-                      animate={{
-                        opacity: 1,
-                        scale: 1,
-                        y: [0, item.yOffset, 0],
-                      }}
-                      transition={{
-                        opacity: {duration: 0.45, delay: 0.25 + idx * 0.08},
-                        scale: {duration: 0.45, delay: 0.25 + idx * 0.08},
-                        y: {
-                          repeat: Infinity,
-                          duration: item.duration,
-                          ease: 'easeInOut',
-                          delay: idx * 0.35,
-                        },
-                      }}
-                      whileHover={{scale: 1.05}}
-                      className={`glass-surface-interactive flex items-center gap-2 rounded-xl px-3.5 py-2.5 shadow-[0_14px_34px_-12px_rgba(59,130,246,0.45)] lg:absolute ${item.positionClass}`}
-                    >
-                      <Icon
-                        className="h-4 w-4 shrink-0 text-blue-300"
-                        aria-hidden="true"
-                      />
-                      <span className="text-xs font-medium text-slate-100 whitespace-nowrap">
-                        {item.label}
-                      </span>
-                    </motion.div>
-                  );
-                })}
-              </div>
+            {/* Properly spaced floating skill badges neatly arranged below portrait (zero face/image overlap) */}
+            <div className="mt-5 flex w-full max-w-[440px] flex-wrap items-center justify-center gap-2">
+              {FLOATING_BADGE_CONFIG.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div
+                    key={item.label}
+                    initial={{opacity: 0, scale: 0.92, y: 8}}
+                    animate={{
+                      opacity: 1,
+                      scale: 1,
+                      y: [0, item.yOffset, 0],
+                    }}
+                    transition={{
+                      opacity: {duration: 0.45, delay: 0.25 + idx * 0.06},
+                      scale: {duration: 0.45, delay: 0.25 + idx * 0.06},
+                      y: {
+                        repeat: Infinity,
+                        duration: item.duration,
+                        ease: 'easeInOut',
+                        delay: idx * 0.3,
+                      },
+                    }}
+                    whileHover={{scale: 1.04}}
+                    className="glass-surface-interactive inline-flex max-w-full items-center gap-1.5 rounded-xl px-3 py-1.5 shadow-[0_10px_24px_-12px_rgba(59,130,246,0.4)]"
+                  >
+                    <Icon
+                      className="h-3.5 w-3.5 shrink-0 text-blue-300"
+                      aria-hidden="true"
+                    />
+                    <span className="text-xs font-medium text-slate-100 leading-tight whitespace-nowrap">
+                      {item.label}
+                    </span>
+                  </motion.div>
+                );
+              })}
             </div>
           </motion.div>
         </div>

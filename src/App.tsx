@@ -16,6 +16,7 @@ import {ResumeModal} from '@/src/components/ResumeModal';
 import {Skills} from '@/src/components/Skills';
 import {ThreeParticleField} from '@/src/components/ThreeParticleField';
 import {PROFILE} from '@/src/data/portfolioData';
+import {navigateToSection} from '@/src/utils/navigation';
 import {triggerResumePdfDownload} from '@/src/utils/resumePdf';
 
 const MARQUEE_ITEMS = [
@@ -75,7 +76,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#050816] text-slate-100">
+    <div className="relative min-h-screen overflow-x-clip bg-[#050816] text-slate-100">
       <LoadingScreen visible={loading} onFinish={() => setLoading(false)} />
       <CustomCursor />
 
@@ -132,19 +133,54 @@ export default function App() {
             &copy; <span className="tabular-nums">2026</span> {PROFILE.name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-5">
-            <a href="#floating-resume" className="transition-colors hover:text-slate-200">
+            <a
+              href="#floating-resume"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateToSection('floating-resume');
+              }}
+              className="transition-colors hover:text-slate-200"
+            >
               Resume Deck
             </a>
-            <a href="#about" className="transition-colors hover:text-slate-200">
+            <a
+              href="#about"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateToSection('about');
+              }}
+              className="transition-colors hover:text-slate-200"
+            >
               About
             </a>
-            <a href="#skills" className="transition-colors hover:text-slate-200">
+            <a
+              href="#skills"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateToSection('skills');
+              }}
+              className="transition-colors hover:text-slate-200"
+            >
               Skills
             </a>
-            <a href="#projects" className="transition-colors hover:text-slate-200">
+            <a
+              href="#projects"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateToSection('projects');
+              }}
+              className="transition-colors hover:text-slate-200"
+            >
               Projects
             </a>
-            <a href="#research" className="transition-colors hover:text-slate-200">
+            <a
+              href="#research"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateToSection('research');
+              }}
+              className="transition-colors hover:text-slate-200"
+            >
               Research
             </a>
             <button

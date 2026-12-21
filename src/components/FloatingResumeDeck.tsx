@@ -11,6 +11,7 @@ import {
   Trophy,
   User,
 } from 'lucide-react';
+import {useNavigate} from 'react-router-dom';
 import {TiltCard3D} from '@/src/components/TiltCard3D';
 import {
   ACHIEVEMENTS,
@@ -20,7 +21,7 @@ import {
   RESEARCH_PUBLICATION,
   SKILL_CATEGORIES,
 } from '@/src/data/portfolioData';
-import {navigateToSection} from '@/src/utils/navigation';
+import {ROUTES} from '@/src/utils/navigation';
 
 interface DeckCard {
   id: string;
@@ -41,7 +42,7 @@ const RESUME_DECK_CARDS: DeckCard[] = [
     subtitle: 'Profile Summary',
     summary:
       'CSE student passionate about software development, web technologies, data visualization & AI solutions.',
-    targetId: '#about',
+    targetId: ROUTES.about,
     icon: User,
     floatOffset: -8,
     floatDuration: 5.2,
@@ -52,7 +53,7 @@ const RESUME_DECK_CARDS: DeckCard[] = [
     title: 'Education',
     subtitle: `${PROFILE.education.period} · CGPA ${PROFILE.education.cgpa}`,
     summary: `${PROFILE.education.degree} at ${PROFILE.education.institution}.`,
-    targetId: '#education',
+    targetId: ROUTES.education,
     icon: GraduationCap,
     floatOffset: -10,
     floatDuration: 6.0,
@@ -64,7 +65,7 @@ const RESUME_DECK_CARDS: DeckCard[] = [
     subtitle: `${SKILL_CATEGORIES.length} Skill Categories`,
     summary:
       'Python, Java, JavaScript, HTML, CSS, SQL, MySQL, Power BI, Git, and GitHub.',
-    targetId: '#skills',
+    targetId: ROUTES.skills,
     icon: Code2,
     floatOffset: -7,
     floatDuration: 5.5,
@@ -76,7 +77,7 @@ const RESUME_DECK_CARDS: DeckCard[] = [
     subtitle: `${PROJECTS.length} Selected Works`,
     summary:
       'MediSetu AI Triage, Shadow Vision (SIH 2026 Concept), Chatbot, and Chemical Fleet Manager.',
-    targetId: '#projects',
+    targetId: ROUTES.projects,
     icon: FolderGit2,
     floatOffset: -9,
     floatDuration: 6.4,
@@ -88,7 +89,7 @@ const RESUME_DECK_CARDS: DeckCard[] = [
     subtitle: `${CERTIFICATIONS.length} Verified Programs`,
     summary:
       'Case Consilium – 2026, TVS Credit E.P.I.C 8.0 (Analytics & IT), and Forage Solutions Architecture.',
-    targetId: '#certifications',
+    targetId: ROUTES.certifications,
     icon: Award,
     floatOffset: -8,
     floatDuration: 5.8,
@@ -100,7 +101,7 @@ const RESUME_DECK_CARDS: DeckCard[] = [
     subtitle: `${RESEARCH_PUBLICATION.year} · IJDDT`,
     summary:
       'Humanity Lifeline: A Resilient Communication and Sensor Network Framework for Disaster Response.',
-    targetId: '#research',
+    targetId: ROUTES.research,
     icon: BookOpen,
     floatOffset: -11,
     floatDuration: 6.2,
@@ -112,7 +113,7 @@ const RESUME_DECK_CARDS: DeckCard[] = [
     subtitle: `${ACHIEVEMENTS.length} Key Milestones`,
     summary:
       '8.89 CGPA standing, peer-reviewed IJDDT research publication, and national challenge milestones.',
-    targetId: '#achievements',
+    targetId: ROUTES.achievements,
     icon: Trophy,
     floatOffset: -7,
     floatDuration: 5.4,
@@ -123,7 +124,7 @@ const RESUME_DECK_CARDS: DeckCard[] = [
     title: 'Contact Information',
     subtitle: 'Direct & Social Profiles',
     summary: `Reach out via ${PROFILE.email}, LinkedIn, GitHub (Mythili273), or LeetCode.`,
-    targetId: '#contact',
+    targetId: ROUTES.contact,
     icon: Mail,
     floatOffset: -9,
     floatDuration: 6.1,
@@ -132,8 +133,9 @@ const RESUME_DECK_CARDS: DeckCard[] = [
 ];
 
 export function FloatingResumeDeck() {
-  const handleNavigate = (targetId: string) => {
-    navigateToSection(targetId);
+  const navigate = useNavigate();
+  const handleNavigate = (targetPath: string) => {
+    navigate(targetPath);
   };
 
   return (

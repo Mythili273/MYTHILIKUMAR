@@ -35,6 +35,21 @@ export interface CertificationItem {
   issuerOrProgram: string;
   category: string;
   yearOrEdition?: string;
+  completionDate?: string;
+  skillsLearned?: string[];
+  imageUrl?: string;
+  imageAlt?: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  organization: string;
+  role: string;
+  duration: string;
+  responsibilities: string[];
+  technologies: string[];
+  documentUrl?: string;
+  documentLabel?: string;
 }
 
 export interface ResearchPublication {
@@ -50,8 +65,15 @@ export interface AchievementItem {
   title: string;
   context: string;
   detail: string;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
+/**
+ * Centralized editable portfolio data.
+ * Replace optional asset fields (logoUrl, imageUrl) or append entries
+ * below whenever you upload new logos, certificates, or experience details.
+ */
 export const PROFILE = {
   name: 'Mythili Kumar',
   heroHeading: "HELLO, I'M MYTHILI KUMAR",
@@ -64,9 +86,40 @@ export const PROFILE = {
   education: {
     degree: 'B.E. Computer Science and Engineering',
     institution: 'V.S.B. College of Engineering Technical Campus',
+    institutionLocation: 'Coimbatore, Tamil Nadu',
+    institutionUrl: 'https://vsbcetc.edu.in/about-us/',
+    institutionLogoUrl: '', // Upload college logo and add path here
     period: '2024–2028',
+    status: 'Currently Pursuing (2nd Year)',
     cgpa: '8.89',
     cgpaNote: 'up to 4th semester',
+    school: {
+      name: 'Subbiah Vidyalayam',
+      url: 'https://www.instagram.com/subbiahvidyalayaminsta/',
+      logoUrl: '', // Upload school logo and add path here
+      qualification: 'Higher Secondary / Schooling', // Update with exact board/stream
+      period: 'Year to be updated',
+      location: 'Location to be updated',
+      status: 'Completed',
+    },
+  },
+  aboutHighlights: {
+    careerGoal:
+      'Build practical, user-focused software and AI-enabled web applications while strengthening core engineering and problem-solving foundations.',
+    interests: [
+      'Software Development',
+      'Web Technologies',
+      'Data Visualization',
+      'AI-Powered Solutions',
+    ],
+    strengths: [
+      'Problem Solving',
+      'Structured Learning',
+      'Project Building',
+      'Data-Driven Thinking',
+    ],
+    currentlyLearning:
+      'Deepening proficiency across Python, Java, modern web development, SQL databases, and data visualization workflows.',
   },
   heroFloatingTags: [
     'Computer Science Student',
@@ -94,10 +147,14 @@ export const PROFILE = {
   ],
 } as const;
 
+/**
+ * Confirmed skills from your resume.
+ * Add more skills (e.g., C, C++, React, MongoDB, VS Code, soft skills) here once confirmed.
+ */
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'programming',
-    title: 'Programming',
+    title: 'Programming Languages',
     subtitle: 'Core languages & problem solving',
     items: [
       {name: 'Python', detail: 'Basics'},
@@ -146,6 +203,24 @@ export const ALL_SKILLS: SkillItem[] = SKILL_CATEGORIES.flatMap((cat) =>
 );
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'chemical-fleet-manager',
+    title: 'Chemical Fleet Manager',
+    classification: 'Deployed Web Application · GitHub',
+    isConcept: false,
+    summary:
+      'A chemical fleet manager web application hosted live on Render with source code maintained on GitHub under Mythili273.',
+    highlights: [
+      'Project: Chemical Fleet Manager',
+      'Live deployment hosted on Render',
+      'Source repository maintained on GitHub (Mythili273/chemical-fleet-manager)',
+    ],
+    technologies: ['Web Application', 'Render Deployment', 'GitHub Repository'],
+    imageUrl: '/src/assets/images/chemical_fleet_lorry_1797428735130.jpg',
+    imageAlt: 'Stainless steel chemical tanker lorry and commercial fleet trucks at a logistics hub',
+    liveDemoUrl: 'https://chemical-fleet-manager.onrender.com/',
+    githubUrl: 'https://github.com/Mythili273/chemical-fleet-manager',
+  },
   {
     id: 'medisetu',
     title: 'MediSetu – AI Health Triage',
@@ -212,23 +287,13 @@ export const PROJECTS: ProjectItem[] = [
     imageUrl: '/src/assets/images/project_chatbot_interface_1797428328140.jpg',
     imageAlt: 'Conversational chatbot system architecture visualization',
   },
-  {
-    id: 'chemical-fleet-manager',
-    title: 'Chemical Fleet Manager',
-    classification: 'GitHub Repository',
-    isConcept: false,
-    summary:
-      'A chemical fleet manager software project hosted on GitHub under Mythili273.',
-    highlights: [
-      'Project: Chemical Fleet Manager',
-      'Hosted on GitHub (Mythili273/chemical-fleet-manager)',
-    ],
-    technologies: ['GitHub Repository', 'Mythili273/chemical-fleet-manager'],
-    imageUrl: '/src/assets/images/chemical_fleet_lorry_1797428735130.jpg',
-    imageAlt: 'Stainless steel chemical tanker lorry and commercial fleet trucks at a logistics hub',
-    githubUrl: 'https://github.com/Mythili273/chemical-fleet-manager',
-  },
 ];
+
+/**
+ * Work experience & internships.
+ * Initially empty — add real entries here when available.
+ */
+export const EXPERIENCES: ExperienceItem[] = [];
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {

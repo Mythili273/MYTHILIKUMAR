@@ -36,34 +36,37 @@ export function ResumeModal({open, onClose, onDownloadPdf}: ResumeModalProps) {
           initial={{opacity: 0}}
           animate={{opacity: 1}}
           exit={{opacity: 0}}
-          transition={{duration: 0.2}}
+          transition={{duration: 0.18}}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#03050c]/85 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
         >
           <motion.div
             key="resume-modal-card"
-            initial={{opacity: 0, scale: 0.95, y: 16}}
+            initial={{opacity: 0, scale: 0.96, y: 12}}
             animate={{opacity: 1, scale: 1, y: 0}}
-            exit={{opacity: 0, scale: 0.95, y: 16}}
-            transition={{duration: 0.24, ease: [0.16, 1, 0.3, 1]}}
+            exit={{opacity: 0, scale: 0.96, y: 12}}
+            transition={{duration: 0.22, ease: [0.16, 1, 0.3, 1]}}
             onClick={(event) => event.stopPropagation()}
-            className="glass-surface relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-[#0a1022] p-6 shadow-2xl sm:p-8"
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-border bg-background p-6 shadow-2xl sm:p-8"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-5">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
               <div>
-                <h2 id="resume-modal-title" className="font-display text-2xl font-bold text-white">
+                <h2
+                  id="resume-modal-title"
+                  className="font-display text-2xl font-bold text-foreground"
+                >
                   {PROFILE.name}
                 </h2>
-                <p className="mt-1 text-sm text-slate-300">
+                <p className="mt-1 text-sm text-muted-foreground">
                   {PROFILE.role} · {PROFILE.email}
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex shrink-0 items-center gap-2">
                 <button
                   type="button"
                   onClick={onDownloadPdf}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white gradient-accent-button whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  className="btn-brand inline-flex min-h-10 items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Save PDF</span>
@@ -72,38 +75,61 @@ export function ResumeModal({open, onClose, onDownloadPdf}: ResumeModalProps) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close resume preview"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-secondary/60 text-foreground transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            <div className="mt-6 space-y-6 text-sm text-slate-300">
+            <div className="mt-6 space-y-6 text-sm text-muted-foreground">
               <div>
-                <h3 className="text-xs font-semibold tracking-wide text-blue-300">Profile</h3>
+                <h3 className="font-mono text-xs font-semibold tracking-wide text-accent">
+                  Profile
+                </h3>
                 <p className="mt-2 leading-relaxed">{PROFILE.introduction}</p>
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold tracking-wide text-blue-300">Education</h3>
-                <p className="mt-2 font-medium text-white">
+                <h3 className="font-mono text-xs font-semibold tracking-wide text-accent">
+                  Education
+                </h3>
+                <p className="mt-2 font-semibold text-foreground">
                   {PROFILE.education.degree} ({PROFILE.education.period})
                 </p>
-                <p className="text-slate-300">
-                  {PROFILE.education.institution} · CGPA: {PROFILE.education.cgpa} (
+                <p className="mt-0.5">
+                  <a
+                    href={PROFILE.education.institutionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-accent/50 underline-offset-4 hover:text-accent"
+                  >
+                    {PROFILE.education.institution}
+                  </a>{' '}
+                  · {PROFILE.education.institutionLocation} · CGPA: {PROFILE.education.cgpa} (
                   {PROFILE.education.cgpaNote})
+                </p>
+                <p className="mt-1">
+                  School:{' '}
+                  <a
+                    href={PROFILE.education.school.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-foreground underline decoration-accent/50 underline-offset-4 hover:text-accent"
+                  >
+                    {PROFILE.education.school.name}
+                  </a>
                 </p>
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold tracking-wide text-blue-300">
+                <h3 className="font-mono text-xs font-semibold tracking-wide text-accent">
                   Technical Skills
                 </h3>
                 <div className="mt-2 space-y-1.5">
                   {SKILL_CATEGORIES.map((category) => (
                     <p key={category.id}>
-                      <span className="font-medium text-white">{category.title}: </span>
+                      <span className="font-semibold text-foreground">{category.title}: </span>
                       <span>
                         {category.items
                           .map((item) =>
@@ -117,24 +143,26 @@ export function ResumeModal({open, onClose, onDownloadPdf}: ResumeModalProps) {
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold tracking-wide text-blue-300">Projects</h3>
+                <h3 className="font-mono text-xs font-semibold tracking-wide text-accent">
+                  Projects
+                </h3>
                 <div className="mt-2 space-y-3">
                   {PROJECTS.map((project) => (
                     <div key={project.id}>
-                      <p className="font-medium text-white">
+                      <p className="font-semibold text-foreground">
                         {project.title}
                         {project.subtitle ? ` — ${project.subtitle}` : ''}{' '}
-                        <span className="text-xs font-normal text-slate-400">
+                        <span className="font-mono text-xs font-normal text-muted-foreground">
                           ({project.classification})
                         </span>
                       </p>
-                      <p className="mt-0.5 text-slate-300">{project.summary}</p>
+                      <p className="mt-0.5">{project.summary}</p>
                       {project.liveDemoUrl && (
                         <a
                           href={project.liveDemoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-0.5 inline-block text-xs text-blue-300 hover:underline"
+                          className="mt-0.5 inline-block text-xs text-accent hover:underline"
                         >
                           {project.liveDemoUrl}
                         </a>
@@ -144,7 +172,7 @@ export function ResumeModal({open, onClose, onDownloadPdf}: ResumeModalProps) {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-0.5 inline-block text-xs text-blue-300 hover:underline"
+                          className="mt-0.5 inline-block text-xs text-accent hover:underline"
                         >
                           {project.githubUrl}
                         </a>
@@ -155,17 +183,19 @@ export function ResumeModal({open, onClose, onDownloadPdf}: ResumeModalProps) {
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold tracking-wide text-blue-300">
+                <h3 className="font-mono text-xs font-semibold tracking-wide text-accent">
                   Research Publication
                 </h3>
-                <p className="mt-2 font-medium text-white">{RESEARCH_PUBLICATION.title}</p>
-                <p className="text-slate-300">
+                <p className="mt-2 font-semibold text-foreground">
+                  {RESEARCH_PUBLICATION.title}
+                </p>
+                <p>
                   {RESEARCH_PUBLICATION.journal}, {RESEARCH_PUBLICATION.year}
                 </p>
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold tracking-wide text-blue-300">
+                <h3 className="font-mono text-xs font-semibold tracking-wide text-accent">
                   Certifications
                 </h3>
                 <ul className="mt-2 space-y-1">

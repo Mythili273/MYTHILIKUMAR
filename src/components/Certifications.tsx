@@ -49,14 +49,19 @@ export function Certifications() {
             className="glass glass-hover flex h-full flex-col rounded-3xl p-6 sm:p-7"
           >
             {cert.imageUrl && (
-              <div className="mb-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-secondary">
+              <button
+                type="button"
+                onClick={() => setSelectedCert(cert)}
+                aria-label={`Preview ${cert.title} certificate`}
+                className="group mb-5 block w-full overflow-hidden rounded-2xl border border-border bg-white p-2 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 <img
                   src={cert.imageUrl}
                   alt={cert.imageAlt || `${cert.title} certificate`}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className="mx-auto aspect-[3/4] max-h-64 w-auto rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-              </div>
+              </button>
             )}
 
             <div className="flex items-start gap-4">

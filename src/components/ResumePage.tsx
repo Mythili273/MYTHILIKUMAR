@@ -211,10 +211,22 @@ export function ResumePage({onDownloadPdf}: ResumePageProps) {
                       <p className="font-semibold text-foreground">
                         {exp.role} — {exp.organization}
                       </p>
-                      <span className="font-mono text-xs text-muted-foreground">
+                      <span className="font-mono text-xs text-muted-foreground tabular-nums">
                         {exp.duration}
                       </span>
                     </div>
+                    {exp.grade && (
+                      <p className="mt-0.5 font-mono text-xs text-accent tabular-nums">
+                        {exp.grade}
+                      </p>
+                    )}
+                    {exp.responsibilities.length > 0 && (
+                      <ul className="mt-1.5 space-y-1 text-xs text-muted-foreground">
+                        {exp.responsibilities.map((resp) => (
+                          <li key={resp}>• {resp}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 ))}
               </div>

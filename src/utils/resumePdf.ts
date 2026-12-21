@@ -1,5 +1,6 @@
 import {
   CERTIFICATIONS,
+  EXPERIENCES,
   PROFILE,
   PROJECTS,
   RESEARCH_PUBLICATION,
@@ -151,38 +152,58 @@ export function buildResumePdfBlob(): Blob {
     y -= 4;
   }
 
+  // Experience
+  if (EXPERIENCES.length > 0) {
+    drawText('EXPERIENCE', 48, 9.5, 'F2', 0.15, 0.38, 0.85);
+    y -= 12;
+    for (const exp of EXPERIENCES) {
+      const expHeader = `${exp.role} - ${exp.organization} (${exp.duration})`;
+      for (const line of wrapText(expHeader, 94)) {
+        drawText(line, 48, 8.8, 'F2', 0.08, 0.11, 0.18);
+        y -= 10.5;
+      }
+      if (exp.grade) {
+        drawText(exp.grade, 56, 8.4, 'F1', 0.15, 0.38, 0.85);
+        y -= 10;
+      }
+      for (const bullet of exp.responsibilities.slice(0, 2)) {
+        for (const line of wrapText(`- ${bullet}`, 94)) {
+          drawText(line, 56, 8.4, 'F1', 0.2, 0.24, 0.32);
+          y -= 10;
+        }
+      }
+      y -= 4;
+    }
+  }
+
   // Research Publication
   drawText('RESEARCH PUBLICATION', 48, 9.5, 'F2', 0.15, 0.38, 0.85);
-  y -= 13;
+  y -= 12;
   for (const line of wrapText(RESEARCH_PUBLICATION.title, 94)) {
-    drawText(line, 48, 9.2, 'F2', 0.08, 0.11, 0.18);
-    y -= 11.5;
+    drawText(line, 48, 8.8, 'F2', 0.08, 0.11, 0.18);
+    y -= 10.5;
   }
   drawText(
     `${RESEARCH_PUBLICATION.journal}, ${RESEARCH_PUBLICATION.year}`,
     48,
-    9,
+    8.5,
     'F1',
     0.2,
     0.24,
     0.32,
   );
-  y -= 16;
+  y -= 13;
 
   // Certifications
   drawText('CERTIFICATIONS', 48, 9.5, 'F2', 0.15, 0.38, 0.85);
-  y -= 13;
+  y -= 12;
   for (const cert of CERTIFICATIONS) {
-    drawText(
-      `- ${cert.issuerOrProgram} - ${cert.title}`,
-      48,
-      9,
-      'F1',
-      0.14,
-      0.18,
-      0.25,
-    );
-    y -= 11.5;
+    const meta = cert.yearOrEdition ? ` (${cert.yearOrEdition})` : '';
+    const lineText = `- ${cert.issuerOrProgram} - ${cert.title}${meta}`;
+    for (const line of wrapText(lineText, 96)) {
+      drawText(line, 48, 8.6, 'F1', 0.14, 0.18, 0.25);
+      y -= 10.5;
+    }
   }
 
   const stream = commands.join('\n');

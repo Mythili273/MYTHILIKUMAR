@@ -3,6 +3,7 @@ import {Download, X} from 'lucide-react';
 import {useEffect} from 'react';
 import {
   CERTIFICATIONS,
+  EXPERIENCES,
   PROFILE,
   PROJECTS,
   RESEARCH_PUBLICATION,
@@ -182,6 +183,40 @@ export function ResumeModal({open, onClose, onDownloadPdf}: ResumeModalProps) {
                 </div>
               </div>
 
+              {EXPERIENCES.length > 0 && (
+                <div>
+                  <h3 className="font-mono text-xs font-semibold tracking-wide text-accent">
+                    Experience
+                  </h3>
+                  <div className="mt-2 space-y-4">
+                    {EXPERIENCES.map((exp) => (
+                      <div key={exp.id} className="rounded-2xl border border-border bg-card/50 p-4">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <p className="font-semibold text-foreground">
+                            {exp.role} — {exp.organization}
+                          </p>
+                          <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                            {exp.duration}
+                          </span>
+                        </div>
+                        {exp.grade && (
+                          <p className="mt-0.5 font-mono text-xs text-accent tabular-nums">
+                            {exp.grade}
+                          </p>
+                        )}
+                        {exp.responsibilities.length > 0 && (
+                          <ul className="mt-2 space-y-1 text-xs leading-relaxed">
+                            {exp.responsibilities.map((resp) => (
+                              <li key={resp}>• {resp}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div>
                 <h3 className="font-mono text-xs font-semibold tracking-wide text-accent">
                   Research Publication
@@ -198,10 +233,14 @@ export function ResumeModal({open, onClose, onDownloadPdf}: ResumeModalProps) {
                 <h3 className="font-mono text-xs font-semibold tracking-wide text-accent">
                   Certifications
                 </h3>
-                <ul className="mt-2 space-y-1">
+                <ul className="mt-2 space-y-1.5">
                   {CERTIFICATIONS.map((cert) => (
                     <li key={cert.id}>
-                      {cert.issuerOrProgram} — {cert.title}
+                      <span className="font-semibold text-foreground">
+                        {cert.issuerOrProgram}
+                      </span>{' '}
+                      — {cert.title}
+                      {cert.yearOrEdition ? ` (${cert.yearOrEdition})` : ''}
                     </li>
                   ))}
                 </ul>

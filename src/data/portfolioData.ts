@@ -46,10 +46,13 @@ export interface ExperienceItem {
   organization: string;
   role: string;
   duration: string;
+  grade?: string;
   responsibilities: string[];
   technologies: string[];
   documentUrl?: string;
   documentLabel?: string;
+  certificateImageUrl?: string;
+  certificateImageAlt?: string;
 }
 
 export interface ResearchPublication {
@@ -293,9 +296,32 @@ export const PROJECTS: ProjectItem[] = [
  * Work experience & internships.
  * Initially empty — add real entries here when available.
  */
-export const EXPERIENCES: ExperienceItem[] = [];
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    id: 'emax-data-analytics',
+    organization: 'E-MAX EDUCATION (Marthandam, Kanya Kumari, Tamil Nadu)',
+    role: 'Data Analytics Intern (Industrial Training)',
+    duration: '15 Days · Issued 12 January 2026',
+    grade: '90% Marks · A+ Grade',
+    responsibilities: [
+      'Completed a 15-day Industrial Training internship in Data Analytics under E-Max Council for Vocational Training and Education (Center Code: EMAX/EK91159).',
+      'Gained practical experience in Data Analytics.',
+      'Awarded 90% marks with A+ Grade (Roll No.: EMCE993119 · Enrollment No.: 04-EC-366947).',
+    ],
+    technologies: ['Data Analytics'],
+  },
+];
 
 export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'emax-data-analytics-cert',
+    title: 'Industrial Training — Internship in Data Analytics',
+    issuerOrProgram: 'E-Max India · E-MAX EDUCATION (Marthandam)',
+    category: 'Internship Certificate',
+    yearOrEdition: '15 Days · A+ Grade (90%)',
+    completionDate: '12 January 2026',
+    skillsLearned: ['Data Analytics'],
+  },
   {
     id: 'case-consilium',
     title: 'Case Consilium – 2026',

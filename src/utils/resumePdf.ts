@@ -74,7 +74,7 @@ export function buildResumePdfBlob(): Blob {
   y -= 16;
 
   // Summary
-  drawText('SUMMARY', 48, 9.5, 'F2', 0.15, 0.38, 0.85);
+  drawText('SUMMARY', 48, 9.5, 'F2', 0.29, 0.22, 0.68);
   y -= 13;
   for (const line of wrapText(PROFILE.introduction, 96)) {
     drawText(line, 48, 9, 'F1', 0.16, 0.2, 0.27);
@@ -83,7 +83,7 @@ export function buildResumePdfBlob(): Blob {
   y -= 6;
 
   // Education
-  drawText('EDUCATION', 48, 9.5, 'F2', 0.15, 0.38, 0.85);
+  drawText('EDUCATION', 48, 9.5, 'F2', 0.29, 0.22, 0.68);
   y -= 13;
   drawText(
     `${PROFILE.education.degree} (${PROFILE.education.period})`,
@@ -107,7 +107,7 @@ export function buildResumePdfBlob(): Blob {
   y -= 16;
 
   // Technical Skills
-  drawText('TECHNICAL SKILLS', 48, 9.5, 'F2', 0.15, 0.38, 0.85);
+  drawText('TECHNICAL SKILLS', 48, 9.5, 'F2', 0.29, 0.22, 0.68);
   y -= 13;
   for (const category of SKILL_CATEGORIES) {
     const itemsText = category.items
@@ -119,7 +119,7 @@ export function buildResumePdfBlob(): Blob {
   y -= 6;
 
   // Projects
-  drawText('PROJECTS', 48, 9.5, 'F2', 0.15, 0.38, 0.85);
+  drawText('PROJECTS', 48, 9.5, 'F2', 0.29, 0.22, 0.68);
   y -= 13;
   for (const project of PROJECTS) {
     const heading = project.subtitle
@@ -142,11 +142,11 @@ export function buildResumePdfBlob(): Blob {
       }
     }
     if (project.liveDemoUrl) {
-      drawText(`Live Demo: ${project.liveDemoUrl}`, 56, 8.8, 'F1', 0.15, 0.38, 0.85);
+      drawText(`Live Demo: ${project.liveDemoUrl}`, 56, 8.8, 'F1', 0.29, 0.22, 0.68);
       y -= 11;
     }
     if (project.githubUrl) {
-      drawText(`GitHub: ${project.githubUrl}`, 56, 8.8, 'F1', 0.15, 0.38, 0.85);
+      drawText(`GitHub: ${project.githubUrl}`, 56, 8.8, 'F1', 0.29, 0.22, 0.68);
       y -= 11;
     }
     y -= 4;
@@ -154,7 +154,7 @@ export function buildResumePdfBlob(): Blob {
 
   // Experience
   if (EXPERIENCES.length > 0) {
-    drawText('EXPERIENCE', 48, 9.5, 'F2', 0.15, 0.38, 0.85);
+    drawText('EXPERIENCE', 48, 9.5, 'F2', 0.29, 0.22, 0.68);
     y -= 12;
     for (const exp of EXPERIENCES) {
       const expHeader = `${exp.role} - ${exp.organization} (${exp.duration})`;
@@ -163,7 +163,7 @@ export function buildResumePdfBlob(): Blob {
         y -= 10.5;
       }
       if (exp.grade) {
-        drawText(exp.grade, 56, 8.4, 'F1', 0.15, 0.38, 0.85);
+        drawText(exp.grade, 56, 8.4, 'F1', 0.29, 0.22, 0.68);
         y -= 10;
       }
       for (const bullet of exp.responsibilities.slice(0, 2)) {
@@ -177,7 +177,7 @@ export function buildResumePdfBlob(): Blob {
   }
 
   // Research Publication
-  drawText('RESEARCH PUBLICATION', 48, 9.5, 'F2', 0.15, 0.38, 0.85);
+  drawText('RESEARCH PUBLICATION', 48, 9.5, 'F2', 0.29, 0.22, 0.68);
   y -= 12;
   for (const line of wrapText(RESEARCH_PUBLICATION.title, 94)) {
     drawText(line, 48, 8.8, 'F2', 0.08, 0.11, 0.18);
@@ -195,7 +195,7 @@ export function buildResumePdfBlob(): Blob {
   y -= 13;
 
   // Certifications
-  drawText('CERTIFICATIONS', 48, 9.5, 'F2', 0.15, 0.38, 0.85);
+  drawText('CERTIFICATIONS', 48, 9.5, 'F2', 0.29, 0.22, 0.68);
   y -= 12;
   for (const cert of CERTIFICATIONS) {
     const meta = cert.yearOrEdition ? ` (${cert.yearOrEdition})` : '';
